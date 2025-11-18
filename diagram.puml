@@ -1,0 +1,101 @@
+@startuml Strategy Pattern - Sorting and Search
+!theme plain
+skinparam classAttributeIconSize 0
+
+abstract class SortingStrategy {
+    + {abstract} sort(array: List[float]): List[float]
+    + {abstract} get_name(): str
+}
+
+abstract class SearchStrategy {
+    + {abstract} find_max(array: List[float]): Optional[float]
+    + {abstract} find_min(array: List[float]): Optional[float]
+    + {abstract} get_name(): str
+}
+
+class BubbleSortStrategy {
+    + sort(array: List[float]): List[float]
+    + get_name(): str
+}
+
+class QuickSortStrategy {
+    + sort(array: List[float]): List[float]
+    + get_name(): str
+    - _quick_sort(arr, low, high): void
+    - _partition(arr, low, high): int
+}
+
+class MergeSortStrategy {
+    + sort(array: List[float]): List[float]
+    + get_name(): str
+    - _merge_sort(arr, left, right): void
+    - _merge(arr, left, mid, right): void
+}
+
+class LinearSearchStrategy {
+    + find_max(array: List[float]): Optional[float]
+    + find_min(array: List[float]): Optional[float]
+    + get_name(): str
+}
+
+class BinarySearchStrategy {
+    + find_max(array: List[float]): Optional[float]
+    + find_min(array: List[float]): Optional[float]
+    + get_name(): str
+    - _is_sorted(array: List[float]): bool
+}
+
+class OptimizedSearchStrategy {
+    + find_max(array: List[float]): Optional[float]
+    + find_min(array: List[float]): Optional[float]
+    + find_both(array: List[float]): tuple
+    + get_name(): str
+}
+
+class ArrayProcessor {
+    - _sorting_strategy: SortingStrategy
+    - _search_strategy: SearchStrategy
+    + __init__(sorting_strategy, search_strategy)
+    + set_sorting_strategy(strategy: SortingStrategy): void
+    + set_search_strategy(strategy: SearchStrategy): void
+    + sort_array(array: List[float]): List[float]
+    + find_maximum(array: List[float]): Optional[float]
+    + find_minimum(array: List[float]): Optional[float]
+    + get_sorting_strategy_name(): str
+    + get_search_strategy_name(): str
+}
+
+class Main {
+    + main(): void
+    + input_array(): List[float]
+    + select_sorting_strategy(): SortingStrategy
+    + select_search_strategy(): SearchStrategy
+    + demonstrate_processing(): void
+}
+
+SortingStrategy <|-- BubbleSortStrategy
+SortingStrategy <|-- QuickSortStrategy
+SortingStrategy <|-- MergeSortStrategy
+
+SearchStrategy <|-- LinearSearchStrategy
+SearchStrategy <|-- BinarySearchStrategy
+SearchStrategy <|-- OptimizedSearchStrategy
+
+ArrayProcessor *-- SortingStrategy : uses
+ArrayProcessor *-- SearchStrategy : uses
+Main ..> ArrayProcessor : creates and uses
+
+note right of ArrayProcessor
+  Context клас використовує
+  стратегії для обробки масивів.
+  Може динамічно змінювати
+  стратегії під час виконання.
+end note
+
+note right of SortingStrategy
+  Strategy Pattern
+  (Behavioral Pattern)
+end note
+
+@enduml
+
